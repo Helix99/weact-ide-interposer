@@ -1,0 +1,10 @@
+vendor/
+captures/
+__pycache__/
+.pytest_cache/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+~*
+*_timeline.txt

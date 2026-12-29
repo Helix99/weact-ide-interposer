@@ -1,0 +1,6 @@
+*.sr binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.kicad_pcb linguist-generated
+*.kicad_sch linguist-generated

@@ -1,0 +1,18 @@
+diff --git a/session.c b/session.c
+index 5f5ca8f..93f72de 100644
+--- a/session.c
++++ b/session.c
+@@ -414,8 +414,11 @@ void datafeed_in(const struct sr_dev_inst *sdi,
+ 
+ 		if (opt_pds) {
+ #ifdef HAVE_SRD
+-			if (srd_session_send(srd_sess, rcvd_samples_logic, end_sample,
+-					logic->data, input_len, logic->unitsize) != SRD_OK)
++			/* WeAct libsigrokdecode API: no constant channels here. */
++			int srd_ret = srd_session_send(srd_sess, rcvd_samples_logic,
++					end_sample, logic->data, input_len,
++					logic->unitsize, 0, 0);
++			if (srd_ret != SRD_OK && srd_ret != SRD_CHUNK_SKIPPED)
+ 				sr_session_stop(session);
+ #endif
+ 		}
