@@ -65,7 +65,7 @@ python3 tools/la_udma.py examples/udma2-read.sr                        # Ultra D
 
 The interposer and the original versions of these tools were used to bring up an IDE drive emulator against an Intel ICH2 host, from PIO mode 0 to Ultra DMA mode 2. The example captures come from that work.
 
-For this repository the tools were made independent of that project. The published versions are tested on the example captures and against a stand-in `sigrok-cli`, and the build script was run from scratch on Linux. **They have not yet been run with the analyser connected.** Only Linux has been used.
+For this repository the tools were made independent of that project. The published versions are tested on the example captures and against a stand-in `sigrok-cli`, and the build script was run from scratch on Linux. With a real analyser and nothing connected to its inputs, they found it, took complete 20 ms captures at 200 MHz, and reported a dropped USB link correctly. **The published versions have not yet been run on a live IDE bus.** Only Linux has been used.
 
 Known limits: one analyser stream cannot be trusted much beyond 100 ms at 200 MHz ([docs/GUIDE.md](docs/GUIDE.md#8-problems-and-what-to-do)), and modes above Ultra DMA 2 are not covered.
 
